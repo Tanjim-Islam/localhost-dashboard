@@ -1,189 +1,337 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128@2x.png" width="112" alt="Localhost Dashboard icon" />
+
 # Localhost Dashboard
 
-A desktop app built with Rust and Tauri that shows all my running local dev servers in one place. I got tired of forgetting which ports were running what, so I built this.
+**Every dev server on your machine, in one calm little window.**
 
-![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
+A fast native desktop app, built with Rust and Tauri, that finds your local servers on any port, groups them by project, and lets you open, restart, or safely stop them in one click.
 
-## What it does
+<p>
+  <a href="https://github.com/Tanjim-Islam/localhost-dashboard/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Tanjim-Islam/localhost-dashboard?style=flat-square&color=87c3a5&label=release" /></a>
+  <a href="https://github.com/Tanjim-Islam/localhost-dashboard/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Tanjim-Islam/localhost-dashboard/total?style=flat-square&color=f2beb2" /></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2b2b2b?style=flat-square" />
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-2b2b2b?style=flat-square" />
+</p>
+<p>
+  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-B7410E?style=flat-square&logo=rust&logoColor=white" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-3-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white" />
+</p>
 
-- Automatically discovers local development servers on any TCP port, including IPv6
-- Groups services by project, with saved names, notes, pins, bookmarks, and manual corrections
-- Retains recently stopped services and bounded observed lifecycle history
-- Shows process name, CPU/memory usage, uptime
-- Detects frameworks (Vite, Next.js, Angular, etc.) and color-codes them
-- Quick actions: open in browser, copy URL, restart a service, safely stop selected processes
-- Project actions: open terminal, explorer, or VS Code at project directory
-- Health monitoring with response time indicators
-- AutoHotkey script detection (Windows) with kill/restart/edit
-- Windows ENV key management with masked reveal, copy, edit, rename, and confirmed deletion
-- Manual Windows and macOS developer CLI inventory with duplicate, PATH conflict, and health detection
-- Global hotkey `Ctrl+Shift+Alt+D` to toggle visibility
-- Runs in system tray
+[**Download**](#-download) · [**Features**](#-features) · [**Tour**](#%EF%B8%8F-a-quick-tour) · [**Shortcuts**](#%EF%B8%8F-keyboard-shortcuts) · [**Development**](#%EF%B8%8F-development)
 
-## Screenshots
+<br />
 
-The app has a custom frameless window with light and dark palettes. Project cards group running services, health, resource readings, and quick actions.
+<img src="docs/screenshots/hero.png" alt="Localhost Dashboard in dark and light mode, showing projects with their running services" width="100%" />
 
-Success and completed actions use green. Errors and destructive actions use red. These status colors are independent of the selected palette, with readable shades for light and dark modes.
+</div>
 
-## Development prerequisites
+<br />
 
-Use Node.js 24, a current stable Rust toolchain and the [native build tools for Tauri](https://v2.tauri.app/start/prerequisites/). Windows development uses the MSVC C++ toolchain and WebView2. macOS uses Xcode Command Line Tools and WKWebView.
+## 🤔 Why?
+
+You start `npm run dev` in one terminal, a Python API in another, Storybook in a third. An hour later you have no idea what is running on `:3000`, which tab owns `:8000`, or why `:5173` is taken.
+
+Localhost Dashboard answers that at a glance. It watches every local TCP listener, works out which project each one belongs to, and gives you the actions you actually need: **Open**, **Copy URL**, **Restart**, and **Stop**. No config, no port lists, no remote scanning.
+
+<br />
+
+## 📦 Download
+
+<table>
+  <tr>
+    <th align="left">Platform</th>
+    <th align="left">Get it</th>
+    <th align="left">Notes</th>
+  </tr>
+  <tr>
+    <td>🪟 <b>Windows 10/11</b> (x64)</td>
+    <td><a href="https://github.com/Tanjim-Islam/localhost-dashboard/releases/latest"><code>Localhost-Dashboard-Setup-&lt;version&gt;.exe</code></a></td>
+    <td>About 5 MB. Installs WebView2 if missing. A portable <code>.exe</code> is also attached.</td>
+  </tr>
+  <tr>
+    <td>🍎 <b>macOS</b> (Apple Silicon + Intel)</td>
+    <td><a href="https://github.com/Tanjim-Islam/localhost-dashboard/releases/latest"><code>Localhost-Dashboard-&lt;version&gt;-universal.dmg</code></a></td>
+    <td>Universal build. Ad hoc signed, so the first launch may show a Gatekeeper prompt.</td>
+  </tr>
+  <tr>
+    <td>🐧 <b>Linux</b></td>
+    <td><a href="#%EF%B8%8F-development">Build from source</a></td>
+    <td>Discovery and project management work. Native stop and restart are Windows and macOS only.</td>
+  </tr>
+</table>
+
+Installed apps update themselves from GitHub Releases.
+
+<br />
+
+## ✨ Features
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🔎 Zero-config discovery</h3>
+      Finds every local TCP listener on any port, IPv4 and IPv6, every 5 seconds. Detects Vite, Next.js, Astro, Angular, Nuxt and more, with a color accent for each.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🗂️ Grouped by project</h3>
+      Services are matched to their real project folder, including monorepos. Add names, notes, pins, and bookmarks that survive restarts and port changes.
+    </td>
+    <td width="33%" valign="top">
+      <h3>⚡ One-click actions</h3>
+      Open in the browser, copy the URL, restart with the original launch context, or stop a service. Open the project in a terminal, file explorer, or VS Code.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>💚 Health at a glance</h3>
+      Live HTTP checks with response times. Green for healthy, amber for slow, red for down. CPU and memory for every service.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🛡️ Safe by design</h3>
+      Every stop and restart re-verifies the exact process, project, and ports in Rust first. System processes and the dashboard itself are protected.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🧰 More than servers</h3>
+      Inventory your developer CLIs, manage AutoHotkey scripts, and keep secret ENV keys masked. All from the same window.
+    </td>
+  </tr>
+</table>
+
+<br />
+
+## 🖼️ A quick tour
+
+### Projects and services
+
+Each card is a project. Each row is a service inside it, with its framework, port, CPU, memory, and live health. Tick a few rows and use **Stop Selected**, or stop the whole project from its menu. Search filters the view but never changes what is selected.
+
+<img src="docs/screenshots/servers-dark.png" alt="Servers tab with four projects and their services" width="100%" />
+
+<br />
+
+### Recently stopped, apps, and everything else
+
+The **More services** drawer keeps the extras out of your way:
+
+- **Recently stopped** services, grouped by project, with a one-click **Start** that relaunches them exactly as they ran before.
+- **Application services** such as Ollama, which you can still stop individually.
+- **Other local listeners** like databases, labeled with their real Windows service or process name.
+
+<img src="docs/screenshots/more-services.png" alt="More services drawer with recently stopped services and application services" width="100%" />
+
+<br />
+
+### Activity history
+
+See what happened and when: services appearing, listeners disappearing, HTTP failures and recoveries, port reuse, and verified restarts. Available globally or per project, capped at 500 events.
+
+<img src="docs/screenshots/activity.png" alt="Activity dialog listing recent service events" width="100%" />
+
+<br />
+
+### CLIs <sub>Windows and macOS</sub>
+
+Press **Scan Now** to build an inventory of the developer tools on your machine. It walks your PATH once, reads npm, pnpm, pipx, Cargo, Scoop, Winget, Homebrew, and more, then shows every product with its versions, sources, and health.
+
+- Spot **duplicate installs**, **PATH conflicts**, **shadowed** binaries, and **broken shims**.
+- **Copy command** gives you the exact path, quoted for PowerShell, Command Prompt, or a macOS shell.
+- After each scan, a summary shows what was added, removed, or changed.
+- Uninstall is deliberately narrow: only npm, pipx, Cargo, qualified Scoop, and Homebrew formulas, after re-checking exact ownership.
+
+<img src="docs/screenshots/clis.png" alt="CLIs tab with an expanded product showing two installations" width="100%" />
+
+<br />
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>AutoHotkey scripts <sub>Windows</sub></h3>
+      Every running AHK script with its CPU, memory, and uptime. Edit, reveal, restart, copy the path, or kill it. Recently used scripts stay one click away.
+    </td>
+    <td width="50%" valign="top">
+      <h3>ENV keys <sub>Windows</sub></h3>
+      User and machine variables that look like secrets (<code>KEY</code>, <code>TOKEN</code>, <code>SECRET</code>...). Values stay masked until you reveal, copy, or edit, and hide again after 15 seconds.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/ahk-scripts.png" alt="AHK Scripts tab" /></td>
+    <td width="50%"><img src="docs/screenshots/env-keys.png" alt="ENV Keys tab with masked values" /></td>
+  </tr>
+</table>
+
+<br />
+
+### Make it yours
+
+Light, dark, or follow the system. Pick from several light and dark palettes and font presets. Status colors stay consistent in every theme: green means good, red means danger. Settings also cover the scan interval, start at login, close to tray, notifications, and the global hotkey.
+
+<img src="docs/screenshots/settings.png" alt="Settings panel with appearance, startup, and notification options" width="100%" />
+
+<br />
+
+## ⌨️ Keyboard shortcuts
+
+| Action | Windows / Linux | macOS |
+| --- | --- | --- |
+| Show or hide the dashboard (global) | <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> |
+| Refresh | <kbd>F5</kbd> or <kbd>Ctrl</kbd> + <kbd>R</kbd> | <kbd>⌘</kbd> + <kbd>R</kbd> |
+| Open settings | <kbd>Ctrl</kbd> + <kbd>,</kbd> | <kbd>⌘</kbd> + <kbd>,</kbd> |
+
+On Linux the global default is <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd>. You can record any shortcut in **Settings → Global hotkey**.
+
+<br />
+
+## 🧭 Platform support
+
+| | Windows | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| Server discovery, projects, health, history | ✅ | ✅ | ✅ |
+| Verified Stop and Restart | ✅ | ✅ | ➖ |
+| CLIs inventory | ✅ | ✅ | ➖ |
+| AutoHotkey scripts | ✅ | ➖ | ➖ |
+| ENV keys | ✅ | ➖ | ➖ |
+| Tray icon, global hotkey, start at login | ✅ | ✅ | ✅ |
+
+<br />
+
+## 🔍 How it works
+
+<details>
+<summary><b>Discovery and project detection</b></summary>
+<br />
+
+Discovery reads the native Windows TCP tables, macOS `lsof` output, or Linux procfs, and observes every local TCP listener on any port. Transient query failures keep the previous results, and a service only disappears after two successful scans without it.
+
+Project detection uses native working directories, script paths, manifests, and repository or workspace boundaries. A runtime name or port number alone never proves a development project. Uncertain services stay unassigned, and you can correct any association with **Change project** in the service details. Project identity survives process and port changes; moving the project folder creates a new identity.
+
+</details>
+
+<details>
+<summary><b>Safe Stop</b></summary>
+<br />
+
+**Stop Selected** uses explicit checkboxes, and **Stop This Project** targets the verified services of one project. Before anything is terminated, the Rust backend re-checks each process identity, its project, and every affected port. A changed or unreadable identity blocks the action. System processes and the dashboard itself are protected.
+
+Verified stops disappear immediately. Services stopped outside the app are retired by an independent one-second listener check, normally within two to three seconds. A supervisor may start a replacement process on its own.
+
+</details>
+
+<details>
+<summary><b>Restart</b></summary>
+<br />
+
+**Restart** launches a fresh process, so boot-time configuration and code load again. The app recovers the executable, arguments, working directory, and environment from the running process. For npm scripts it follows the script's launcher, so hooks, workspace selection, and forwarded arguments run again. It also follows development watchers and Python reloaders when their process tree can be identified.
+
+The original process tree must stop before the replacement starts. Success means the new process tree owns every original port for at least one second. On Windows, Ctrl+C is used only when the console holds just the selected tree; otherwise the verified processes are terminated. macOS sends SIGINT. Anything still running after five seconds is terminated. If the port does not return within 45 seconds, the dashboard reports a failure.
+
+The replacement runs in the background and does not reconnect to the original terminal. Launch details stay in memory only. System services, containers, supervisors, and processes with unreadable or ambiguous launch details should be restarted through their owner.
+
+</details>
+
+<details>
+<summary><b>CLI scanning and uninstall rules</b></summary>
+<br />
+
+The CLIs tab shows its last saved inventory at startup and never inspects the computer until you press **Scan Now**. Unknown commands are never executed. Versions come from package metadata first, and **Verified** only appears after a successful, curated version probe that matches the executable's fingerprint.
+
+Only catalogued tools and commands declared by CLI package sources enter the main list automatically. Other console executables appear under **State → Other discoveries**, where you can add or remove them without running or deleting anything. Application-bundled tools appear under **Bundled tools** and never count as normal installs.
+
+Use **Scan folders → Add folder** for portable tools. Saved folders are scanned up to 8 levels and 2,000 directories, skipping dependency, cache, and linked folders.
+
+In-app uninstall supports npm global packages, pipx applications, Cargo packages, qualified Scoop apps, and Homebrew formulas, and only after exact ownership is re-validated. Everything else is blocked or manual-only. The app never cleans caches, deletes configuration or credentials, installs, updates, or edits your PATH.
+
+</details>
+
+<details>
+<summary><b>Storage and privacy</b></summary>
+<br />
+
+Settings and inventories are written atomically to the platform configuration directory for `com.localdashboard.app`. Raw command lines, environments, and package-manager output are never persisted. ENV values are fetched only when you explicitly reveal, copy, or edit them. Upgrading from the older Electron build imports your settings, projects, notes, pins, recent scripts, CLI inventory, and appearance preferences automatically.
+
+</details>
+
+<br />
+
+## 🛠️ Development
+
+### Prerequisites
+
+- **Node.js 24**
+- A current stable **Rust** toolchain
+- The [Tauri system dependencies](https://v2.tauri.app/start/prerequisites/): the MSVC C++ toolchain and WebView2 on Windows, or Xcode Command Line Tools on macOS
+
+### Run it
 
 ```bash
 npm ci
+npm run dev                 # start the app with hot reload
+npm run start:test-servers  # optional: spin up some dummy servers to play with
 ```
 
-## Development
+### Build
 
 ```bash
-npm run dev
+npm run package       # installers for the current platform
+npm run package:mac   # universal macOS build (needs both Apple Rust targets)
 ```
 
-If you want some test servers to play with:
+On Windows the executable lands in `src-tauri/target/release/local-dashboard.exe` and the NSIS installer in `src-tauri/target/release/bundle/nsis/`.
 
-```bash
-npm run start:test-servers
+### Test
+
+| Command | What it covers |
+| --- | --- |
+| `npm test` | Native Rust suite plus React contract tests |
+| `npm run test:servers` | Server lifecycle tests with disposable listeners |
+| `npm run test:clis` | CLI discovery with fake runners and simulated package inventories |
+| `npm run test:desktop` | Windows only. Builds the app and drives the real WebView2 window with isolated data |
+| `npm run dev:clis-test` | Launches the app with a labeled CLI fixture inventory |
+| `npx tsc --noEmit` · `npm run lint` | Frontend type checks and linting |
+
+None of the tests run a real package-manager uninstall or touch your PATH. See the [migration verification record](docs/tauri-verification.md), [server management notes](docs/server-management.md), and [release procedure](docs/RELEASING.md) for more.
+
+<details>
+<summary><b>Project structure</b></summary>
+<br />
+
+```text
+src-tauri/src/
+├── main.rs          desktop host and native command dispatch
+├── servers/         TCP discovery, HTTP checks, project identity, history, stop and restart
+├── clis/            CLI inventory, package discovery, verification, uninstall
+├── automation/      AutoHotkey and Automator scripts, recent scripts, Windows ENV keys
+└── settings.rs      settings, atomic storage, first-run migration (with storage.rs, preferences.rs)
+
+src/
+├── renderer/        React + Tailwind UI; desktop.ts connects it to the Tauri window
+├── shared/          public renderer contracts
+└── types/           typed window.api surface
 ```
 
-## Build & Package
+</details>
 
-```bash
-npm run package
-```
+<br />
 
-On Windows, the native executable is `src-tauri/target/release/local-dashboard.exe`. The NSIS installer is under `src-tauri/target/release/bundle/nsis/`. The standalone executable needs WebView2. The installer bootstraps WebView2 when necessary. Use `npm run package:mac` on a Mac with both Rust Apple targets installed for a universal build.
+## ⚠️ Known limitations
 
-## Configuration
+- Processes with unreadable identities cannot be stopped from the dashboard. Manage system services and supervisors through their owners.
+- Project and framework detection is conservative. Conflicting evidence needs a manual association.
+- Native Stop and Restart need Windows or macOS. Linux has discovery and project management.
+- CLIs are Windows and macOS only. AutoHotkey and ENV keys are Windows only.
+- macOS native controls run in Apple Silicon CI. A live Mac CLI inventory comparison and interactive Intel Mac testing are still outstanding.
 
-Click the gear icon to open settings:
+<br />
 
-- **Scan interval** - How often to check for servers (default 5s)
-- **Notifications** - Get notified when a listener appears or disappears
-- **Start at login** - Launch on system startup
-- **Close to tray** - Minimize to tray instead of quitting
+## 📄 License
 
-Rust writes settings and inventories atomically in the platform configuration directory for `com.localdashboard.app`. On first run it imports the existing dashboard stores, including macOS SQLite settings and supported file-origin UI preferences. The previous profile stays available for rollback.
+Released under the [MIT License](package.json).
 
-## Features
-
-### Projects and Services
-
-Discovery reads the native Windows TCP tables, macOS lsof output or Linux procfs. It automatically observes local TCP listeners on arbitrary ports. Project detection uses native working directories, script paths, manifests, and repository/workspace boundaries. Uncertain services remain unassigned. Recently stopped services, application services, and other listeners are in the **More services** drawer.
-
-Projects have persistent names, notes, pins, and bookmarks. Use **Change project** in service details to correct an association with a discovered project. Multiple services share one project, including monorepo packages. Cards use two columns, including when only one project is visible. Project identity survives process and port changes; moving a project directory creates a new identity.
-
-### Service Actions
-
-- **Open** and **Copy URL** use the exact IPv4/IPv6 localhost address.
-- **Restart** recovers and verifies the existing launch context on Windows and macOS.
-- **Stop Selected** uses explicit checkboxes. Search never implicitly selects anything.
-- **Stop This Project** stops verified services associated with that project.
-
-Stop acts immediately with an inline spinner. It also supports verified application services such as Ollama in the drawer. The Rust backend rechecks process identities, project ownership, and all affected ports before stopping the selected processes. A changed or unreadable identity prevents the action. A supervisor may start a replacement process. Verified stops disappear immediately. Independent one-second listener checks retire externally stopped services after two successful absent observations, normally within two to three seconds.
-
-### Recently Stopped and Activity
-
-Recently Stopped retains the last observed service, port, process, project, status, and timestamps. Project folder, terminal, and editor actions remain available. Activity can be inspected globally or per project and is capped at 500 events. Listener disappearance, HTTP failure/recovery, process changes, port reuse, and verified restart are recorded separately. These observations do not establish crash reasons or exit codes. Transient listener query failures retain the previous results.
-
-### Restarting a server
-
-**Restart** starts a fresh process, so boot-time configuration and code are loaded again. It recovers the executable, arguments, working directory, and environment from the running process. For npm scripts, it follows the script's launcher so hooks, workspace selection, and forwarded arguments run again. It also follows development watchers and Python reloaders when their process tree can be identified.
-
-The original process and its children must stop before a replacement starts. Success requires the replacement process tree to own every original listening port for at least one second. Duplicate restart clicks and Stop actions are blocked while restart is in progress. A shared launcher with another server on a different port is left running, with an explanation.
-
-The replacement runs in the background independently of the dashboard. It does not reconnect to the original terminal or its output. Environment values and launch commands are held in memory only for the operation. Package scripts reread their configuration on launch. Directly launched processes that modify their own environment can retain those values on Windows; use the original terminal if a dotenv loader would need those values cleared.
-
-Windows attempts Ctrl+C only when the console contains exclusively the selected process tree. Otherwise it uses termination of the verified processes. macOS sends SIGINT. Processes that do not stop within five seconds are terminated. System services, containers, persistent service supervisors, unreadable launch details, and ambiguous arguments require restarting through their original owner. A TCP listener alone cannot prove how to restart every application.
-
-If a project exits or its port does not return within 45 seconds, the dashboard reports that failure. A slow replacement may still be starting; check it before launching another copy.
-
-Run `npm run test:servers` for the native lifecycle tests. The live tests create their own disposable listeners. The implementation lives in `src-tauri/src/servers/`. The Rust process retains the launch context in memory. The renderer receives an opaque observation reference.
-
-### Project Actions
-
-- **Terminal** - Opens a terminal at the project directory
-- **Explorer** - Opens folder in file manager
-- **VS Code** - Opens project in VS Code
-
-### Project Notes and Migration
-
-Notes belong to persistent projects. Existing port notes appear under **Unassigned legacy notes** and require explicit association, so port reuse cannot transfer a note to an unrelated project. The original `port-notes.json` is retained. Old port filters remain on disk but no longer restrict automatic discovery; other preferences are preserved.
-
-### AutoHotkey Scripts (Windows)
-
-Detects running AHK scripts and shows them in a separate tab. You can:
-
-- Kill the script
-- Restart it
-- Edit in VS Code
-- Copy the script path
-
-### Global Hotkey
-
-Press `Ctrl+Shift+Alt+D` from anywhere to show/hide the dashboard.
-
-### ENV Keys (Windows)
-
-Shows persistent credential-like variables whose names include `KEY`, `TOKEN`, `SECRET`, `PASSWORD`, `CREDENTIAL`, or `PAT`. Values stay masked until explicitly revealed, copied, or edited. User and machine scopes are supported, and machine-level changes may require administrator access.
-
-### CLIs (Windows and macOS)
-
-The permanent CLIs tab loads its last saved inventory immediately. It never inspects the computer at startup. Press **Scan Now** to enumerate the current application PATH once, inspect bounded known developer bin directories, and query supported package managers. Results group commands into logical products and show:
-
-- Active and shadowed installations for each command
-- Duplicate versions and PATH conflicts
-- Executable, shim, and canonical target paths
-- Package source and exact package identity when known
-- Installed status after file checks, Verified only after a successful known command probe, one Checked timestamp, and a New badge for the first 24 hours
-- Compact launcher lists grouped under one package installation
-- Embedded application or SDK tools in an optional filter, excluded from normal installed totals
-- Broken shims, missing targets, inaccessible endpoints, incomplete runtimes, and multiple current installations
-- Isolated package-source failures without discarding the last valid inventory
-
-After a manual scan, a compact expandable summary shows additions, verified removals, versions, executable/path changes, ownership, availability, and PATH precedence. Incomplete coverage or failed verification shows **Could not verify**, never an assumed removal. Up to 200 sanitized changes are saved with the inventory.
-
-The catalogue supplies names and curated version probes. Discovery also finds unfamiliar console executables and scripts, declared package commands, Windows application folders, and inactive Node/Python versions. Only recognized commands and commands declared by CLI package sources enter the main list automatically. Application ownership, PATH placement, and a console executable header alone do not qualify a file as a CLI. Undeclared files appear only under **State > Other discoveries**, where **Add to CLI list** and **Remove from CLI list** save a reversible preference without running or deleting the file. Documented application commands such as PowerToys and BCUninstaller console appear under **Bundled tools**, separately from internal helpers.
-
-The scanner reads Node package manifests, Python console entry points, Windows file metadata, and installed-application ownership without executing unfamiliar tools. npm `.cmd`, `.ps1`, and extensionless companion files remain one installation, including through nvm directory links. Windows POSIX companion scripts do not count as runnable Windows launchers. **Copy command** quotes the exact installation path for PowerShell, Command Prompt, or a macOS shell, avoiding PATH differences and shell aliases. **Check again** repeats file checks and, where a curated probe is available, checks the selected command even when a package version is already known. Verified evidence expires when the executable fingerprint changes.
-
-Use **Scan folders > Add folder** for portable tools in other locations. These saved folders are inspected only during a manual scan, including up to 8 levels and 2,000 directories. Dependency, cache, and linked subfolders are skipped. Inaccessible folders or exceeded limits produce a partial scan notice. The app does not promise an exhaustive drive search. Publisher attribution and permission to uninstall are separate facts. Unsupported uninstall actions are omitted from installation cards.
-
-In-app uninstall is intentionally narrow. npm global packages, pipx applications, Cargo packages, qualified Scoop applications, and Homebrew formulas can be enabled only when current exact ownership is revalidated. Other sources are blocked or manual-only. The renderer sends only an installation ID, inventory revision, one-use preview token, and fixed confirmation value. The app never offers cache cleanup, leftover removal, configuration deletion, credential deletion, installation, updating, or PATH editing.
-
-Linux keeps its existing tabs. Windows and macOS expose CLIs. Native macOS CI runs the adapter fixtures. The read-only comparison against a populated developer workstation was performed on Windows.
-
-## Project structure
-
-- `src-tauri/src/main.rs` initializes the desktop host and dispatches native commands.
-- `src-tauri/src/servers/` owns TCP discovery, HTTP checks, project identity, history and verified lifecycle actions.
-- `src-tauri/src/clis/` owns CLI inventory, package discovery, verification and uninstall.
-- `src-tauri/src/automation/` owns script discovery and actions, recent scripts, and Windows environment keys.
-- `src-tauri/src/settings.rs`, `storage.rs` and `preferences.rs` own settings, atomic stores and first-run migration.
-- `src/renderer/` contains the React and Tailwind UI. `desktop.ts` connects its typed API to the local Tauri window.
-- `src/shared/` and `src/types/preload.d.ts` define the public renderer contract.
-
-## Verification
-
-`npm test` runs the native Rust suite and React contract tests. On Windows, `npm run test:desktop` builds the app and drives the actual WebView2 window with isolated application data. It exercises server and script actions, CLI fixtures, settings, registry changes and upgrades of previous profiles. Run `npx tsc --noEmit` and `npm run lint` for frontend checks. The [migration verification record](docs/tauri-verification.md) includes the Windows comparison and reproduction commands. See also the [server tests](docs/server-management.md) and [release procedure](docs/RELEASING.md).
-
-## CLIs testing
-
-```bash
-npm run test:clis
-npm run dev:clis-test
-```
-
-`test:clis` uses fake runners, temporary PATH directories, passive metadata, and simulated package inventories. It never invokes a real package-manager uninstall. `dev:clis-test` redirects `clis.json` to a temporary fixture root, supplies healthy, multiple-installation, broken, incomplete, and partial-source records, and simulates both uninstall success and failure. Fixture mode is visibly labeled and does not affect the normal dashboard profile.
-
-## Known Limitations
-
-- Unreadable process identities cannot be stopped from the dashboard; system services and supervisors should be managed through their owners
-- Project/framework detection is conservative; unreadable or conflicting evidence requires manual association
-- Native stop/restart verification requires Windows or macOS; Linux retains discovery and project management
-- AHK features only work on Windows
-- ENV key management only works on Windows
-- CLIs are available on Windows and macOS, not Linux
-- The macOS application bundle and native process controls run in Apple Silicon CI. A live Mac CLI inventory comparison and interactive Intel Mac testing remain outstanding.
+<div align="center">
+<br />
+<sub>Built because I kept forgetting what was running on <code>:3000</code>.</sub>
+</div>
