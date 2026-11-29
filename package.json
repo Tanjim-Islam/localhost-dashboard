@@ -1,6 +1,6 @@
 {
   "name": "local-dashboard",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "A native dashboard for local development servers and utilities.",
   "type": "module",
   "author": "Tanjim Islam",
