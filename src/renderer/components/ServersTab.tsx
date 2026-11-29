@@ -16,6 +16,7 @@ import ProjectEditor from "./servers/ProjectEditor";
 import ActivityDialog from "./servers/ActivityDialog";
 import ProjectActions from "./servers/ProjectActions";
 import ProjectMenu from "./servers/ProjectMenu";
+import ProjectGrid from "./servers/ProjectGrid";
 import ServiceRow from "./servers/ServiceRow";
 import ServerDisclosure from "./servers/ServerDisclosure";
 import StoppedProjectGroup, {
@@ -413,7 +414,7 @@ export default function ServersTab({
           )}
         </div>
       )}
-      <div className="grid grid-cols-2 items-start gap-4">
+      <ProjectGrid>
         {groups.map((p) => {
           const services = items.filter((s) => s.projectId === p.id),
             shown = services.filter((s) => matches(s, p));
@@ -524,7 +525,7 @@ export default function ServersTab({
             </div>
           </article>
         )}
-      </div>
+      </ProjectGrid>
       {!groups.length && !unidentified.length && (
         <p className="py-8 text-center text-sm text-gray-600">
           {query

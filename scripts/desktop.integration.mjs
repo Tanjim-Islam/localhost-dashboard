@@ -11,6 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { randomUUID } from "node:crypto";
 import { chromium } from "playwright-core";
 import { checkServerScreen } from "./desktop-servers.mjs";
+import { checkProjectLayout } from "./desktop-project-layout.mjs";
 import {
   checkCliActions,
   checkCliFolders,
@@ -390,6 +391,8 @@ try {
   pass("Server, project and port-stat contracts and invalid action rejection");
 
   await checkAhkScreen({ root, page, api, until, pass });
+  await checkProjectLayout({ root, page, api, until });
+  pass("Project card spacing, keyboard order, Details expansion and search");
   const project = await checkServerScreen({ root, page, api, until });
   pass(
     "Project editor, activity, ignored protection, hidden selection, Stop Selected and Start in the drawer",
